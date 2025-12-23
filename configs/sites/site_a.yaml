@@ -1,0 +1,42 @@
+site_id: site_a
+
+# Generate pages by substituting {page}
+url_template: "https://example.com/list?page={page}"
+start_page: 1
+end_page: 5
+page_step: 1
+per_site_max_pages: 150
+
+# CSV schema is defined by config; this order becomes the CSV header
+schema:
+  fields:
+    - url
+    - title
+    - price
+    - currency
+    - timestamp
+
+# Basic extraction rules (CSS selectors); keep it minimal
+extraction:
+  # Map metadata to fields if desired
+  metadata_mapping:
+    url: source_url
+  fields:
+    title:
+      selector: "h1"
+      type: text
+      transforms: [trim]
+    price:
+      selector: ".price"
+      type: text
+      transforms: [trim]
+    currency:
+      selector: ".currency"
+      type: text
+      transforms: [trim, upper]
+    timestamp:
+      selector: "time[datetime]"
+      attr: "datetime"
+      transforms: [trim]
+
+

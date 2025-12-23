@@ -1,0 +1,22 @@
+version: 1
+
+# How the program runs by default
+run_mode: sequential_all_steps  # runs: fetch -> extract -> write
+
+# Minimal, safe defaults
+concurrency: 5
+per_domain_delay_seconds: 0
+fetch_timeout_seconds: 15
+
+# Paths
+cache_base_path: cache/
+output_csv_path: output/data.csv
+
+# Sites to process (each points to its own site config)
+sites:
+  - id: site_a
+    config_path: configs/sites/site_a.yaml
+  - id: site_b
+    config_path: configs/sites/site_b.yaml
+
+

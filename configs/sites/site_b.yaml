@@ -1,0 +1,34 @@
+site_id: site_b
+
+# Another example pagination template
+url_template: "https://example.org/catalog?page={page}"
+start_page: 1
+end_page: 3
+page_step: 1
+per_site_max_pages: 150
+
+schema:
+  fields:
+    - url
+    - title
+    - author
+    - timestamp
+
+extraction:
+  metadata_mapping:
+    url: source_url
+  fields:
+    title:
+      selector: "article header h1, h1.page-title"
+      type: text
+      transforms: [trim]
+    author:
+      selector: ".author, .byline .name"
+      type: text
+      transforms: [trim]
+    timestamp:
+      selector: "time[datetime]"
+      attr: "datetime"
+      transforms: [trim]
+
+
